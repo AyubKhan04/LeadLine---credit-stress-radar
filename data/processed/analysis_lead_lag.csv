@@ -1,7 +1,7 @@
 driver,transform,n,best_lag,corr_at_best,corr_lag0,granger_best_lag,granger_p
-rain_deficit,level,82,2,-0.28,0.1,4,0.012
-gold_inr_yoy_pct,1-month change,81,-5,-0.26,-0.13,5,0.064
-repo_rate,1-month change,83,3,-0.28,-0.18,1,0.077
-trends_instant_loan,1-month change,83,-2,0.12,-0.07,1,0.354
-trends_loan_app,1-month change,83,4,0.11,-0.01,1,0.785
-app_complaint_share,1-month change,73,-3,-0.17,-0.09,5,0.399
+rain_deficit,level,94,3,0.26,-0.04,3,0.013
+gold_inr_yoy_pct,1-month change,82,5,-0.2,0.07,5,0.301
+repo_rate,1-month change,95,-4,-0.24,-0.03,1,0.353
+trends_instant_loan,level,95,1,0.06,0.02,1,0.494
+trends_loan_app,1-month change,95,3,0.19,0.02,3,0.216
+app_complaint_share,1-month change,60,6,0.26,0.08,1,0.185
