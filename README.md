@@ -8,11 +8,13 @@ Can public data show household credit stress building in Tamil Nadu? LeadLine tu
 
 It runs on free hosting. If it is asleep, press **Yes, get this app back up!** and give it a minute.
 
-![Dashboard with a district map, Chennai's stress score and the signals driving it](docs/img/screen_map.png)
-
-| The findings, with how far to trust each one | Alert preview for a branch officer |
+| Dark mode | Light mode |
 |---|---|
-| ![Stress index by district from 2020, with known stress episodes shaded](docs/img/screen_story.png) | ![A WhatsApp-style alert explaining why Chennai moved to High](docs/img/screen_alerts.png) |
+| ![The Story page in dark mode: stress index by district from 2020, with known stress episodes shaded](docs/img/screen_story_dark.png) | ![The same Story page in light mode](docs/img/screen_story_light.png) |
+
+The dashboard follows your browser's light or dark setting, and so does the tab icon. Dark mode is soft charcoal with golden yellow; light mode is white with light orange.
+
+![A WhatsApp-style alert explaining why Chennai moved to High](docs/img/screen_alerts.png)
 
 ## What the data shows
 
@@ -133,7 +135,8 @@ src/analysis/      panel builder and analysis
 src/index/         stress index and Power BI export
 src/api/           FastAPI app
 src/ai/            anomaly flags, monthly note, ask-the-data
-dashboard/         Streamlit app and its Story, Replay and Alerts pages
+dashboard/         Streamlit app: app.py sets the theme and page list; views/ holds Map, Story, Replay, Alerts
+.streamlit/        theme colours and fonts for light and dark mode
 i18n/              interface text in 6 languages
 ```
 

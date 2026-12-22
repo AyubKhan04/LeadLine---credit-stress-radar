@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #FFF3E6; } .ink { stroke: #C8641A; fill: none; } .dot { fill: #C8641A; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1E1C1A; } .ink { stroke: #E3B341; } .dot { fill: #E3B341; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <circle class="ink" cx="32" cy="34" r="21" stroke-width="3" opacity=".45"/>
+  <circle class="ink" cx="32" cy="34" r="12" stroke-width="3" opacity=".7"/>
+  <path class="ink" d="M32 34 L47 19" stroke-width="4" stroke-linecap="round"/>
+  <circle class="dot" cx="32" cy="34" r="4"/>
+  <circle class="dot" cx="42" cy="44" r="3.5"/>
+</svg>

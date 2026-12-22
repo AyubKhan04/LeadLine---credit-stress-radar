@@ -6,13 +6,11 @@ from pathlib import Path
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import language_picker, load_csv, load_index, load_secrets  # noqa: E402
+from common import is_dark, language_picker, load_csv, load_index, page_header  # noqa: E402
 
-st.set_page_config(page_title="Alerts - Credit Stress Radar", page_icon="🔔", layout="wide")
-load_secrets()
 lang, tr = language_picker()
-st.title("🔔 Alert preview")
-st.caption("What a branch or field officer would receive when a district's score jumps or moves up a level. "
+page_header("Alerts", "Alert preview",
+            "What a branch or field officer would receive when a district's score jumps or moves up a level. "
            "This is a preview only: nothing is sent.")
 
 flags = load_csv("anomaly_flags.csv")
@@ -50,14 +48,19 @@ def wa(text):  # WhatsApp *bold* and _italic_
 
 
 body = "<br>".join(wa(x) for x in lines)
+# chat-app colours, in a light and a dark version to match the page
+k = (dict(wall="#161412", bar="#2A2724", bar_text="#ECE5D8", bubble="#2A2724", text="#ECE5D8", meta="#9C8F80")
+     if is_dark() else
+     dict(wall="#EFE7DD", bar="#075E54", bar_text="#FFFFFF", bubble="#FFFFFF", text="#111B21", meta="#667781"))
 st.markdown(f"""
-<div style="max-width:380px;background:#e5ddd5;border-radius:14px;padding:14px;font-family:sans-serif">
-  <div style="background:#075e54;color:#fff;border-radius:10px 10px 0 0;margin:-14px -14px 12px;padding:10px 14px">
-    <b>📡 Stress Radar</b><br><span style="font-size:12px;opacity:.8">alerts · {html.escape(ev.district)}</span>
+<div style="max-width:380px;background:{k['wall']};border-radius:12px;padding:14px;font-family:Geist,sans-serif">
+  <div style="background:{k['bar']};color:{k['bar_text']};border-radius:10px 10px 0 0;margin:-14px -14px 12px;
+              padding:10px 14px">
+    <b>LeadLine alerts</b><br><span style="font-size:12px;opacity:.75">{html.escape(ev.district)} branch group</span>
   </div>
-  <div style="background:#fff;color:#111;border-radius:0 10px 10px 10px;padding:10px 12px;font-size:14px;
-              line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.15)">{body}
-    <div style="text-align:right;font-size:11px;color:#999;margin-top:4px">09:00 ✓✓</div>
+  <div style="background:{k['bubble']};color:{k['text']};border-radius:0 10px 10px 10px;padding:10px 12px;
+              font-size:14px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.15)">{body}
+    <div style="text-align:right;font-size:11px;color:{k['meta']};margin-top:4px">09:00 ✓✓</div>
   </div>
 </div>""", unsafe_allow_html=True)
 

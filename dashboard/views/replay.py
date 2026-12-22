@@ -7,14 +7,12 @@ import plotly.express as px
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import BAND_COLOURS, DISTRICTS, language_picker, load_index, load_secrets  # noqa: E402
+from common import BAND_COLOURS, DISTRICTS, is_dark, language_picker, load_index, map_style, page_header  # noqa: E402
 
-st.set_page_config(page_title="Replay - Credit Stress Radar", page_icon="⏯️", layout="wide")
-load_secrets()
 lang, tr = language_picker()
 idx = load_index().copy()
-st.title("⏯️ " + tr("map_title"))
-st.caption(f"{idx.month.min()} to {idx.month.max()}. Press ▶ to replay every month. Watch for spring 2021 (Delta wave), 2022-23 (rate hikes) and "
+page_header("Replay", tr("map_title"),
+            f"{idx.month.min()} to {idx.month.max()}. Press ▶ to replay every month. Watch for spring 2021 (Delta wave), 2022-23 (rate hikes) and "
            "Dec 2023 in Chennai (Cyclone Michaung floods). Bubble size and colour show the index.")
 
 idx["lat"] = idx.district.map(lambda d: DISTRICTS[d][0])
@@ -30,7 +28,8 @@ fig = px.scatter_map(
     color_continuous_scale=scale, range_color=(0, 100), labels={"stress_index": tr("stress_index")},
     animation_frame="month", hover_name="district",
     hover_data={"stress_index": ":.0f", "why": True, "lat": False, "lon": False, "size": False, "band": True},
-    zoom=6, center={"lat": 11.4, "lon": 79.0}, map_style="open-street-map", height=600)
+    zoom=6, center={"lat": 11.4, "lon": 79.0}, map_style="white-bg", height=600)
+fig.update_layout(map_style=map_style(is_dark()))
 fig.layout.updatemenus[0].buttons[0].args[1]["frame"]["duration"] = 350
 st.plotly_chart(fig, width="stretch")
 
